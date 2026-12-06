@@ -53,6 +53,14 @@ window.REYA = {
   ],
 
   /* The category tiles on the homepage, in this order. image is optional. */
+  /* THE REYA EDIT: magazine spreads on the home page, one piece each, in this order.
+     word: set in giant red letters around the photo (up to 7 letters). */
+  edit: [
+    { id: "pastel-floral-lehenga", word: "LEHENGA" },
+    { id: "classic-jhumka", word: "JHUMKA" },
+    { id: "mirror-work-clutch", word: "SHEESHA" },
+  ],
+
   featuredCategories: [
     { name: "Lehengas", image: "images/reya/festive-rack.webp" },
     { name: "Festive Sets", image: "images/reya/set-blush-embroidered.webp" },
@@ -67,6 +75,7 @@ window.REYA = {
   /* status: "in-stock" | "made-to-order" | "sold-out"
      added:  the date it arrived (YYYY-MM-DD). The newest show first in "New in".
      price:  a number, or null for "Price on request".
+     swatches: optional colour dots shown in The Reya Edit (main colour first).
      sample: true marks a placeholder piece. Delete these once your own photos are in. */
   products: [
     /* ---- From Reya's Instagram (names and details to be confirmed by the store) ---- */
@@ -74,7 +83,7 @@ window.REYA = {
       id: "classic-jhumka",
       name: "The Classic Jhumka",
       category: "Jewellery",
-      colour: "Gold, emerald, ruby",
+      colour: "Gold, emerald, ruby", swatches: ["#C9A24E", "#2E8B5E", "#A3193A"],
       price: null,
       status: "in-stock",
       added: "2026-10-23",
@@ -113,7 +122,7 @@ window.REYA = {
       id: "mirror-work-clutch",
       name: "Mirror Work Clutch",
       category: "Bags & Clutches",
-      colour: "Red, gold",
+      colour: "Red, gold", swatches: ["#9B1B22", "#D9D6CF", "#C9A24E"],
       price: null,
       status: "in-stock",
       added: "2026-10-07",
@@ -165,7 +174,7 @@ window.REYA = {
       id: "pastel-floral-lehenga",
       name: "Pastel Floral Lehenga",
       category: "Lehengas",
-      colour: "Mint, pastel floral",
+      colour: "Mint, pastel floral", swatches: ["#C9DCCB", "#EBC7C4", "#CDAE6A"],
       price: null,
       status: "made-to-order",
       added: "2026-08-21",

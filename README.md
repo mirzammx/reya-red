@@ -8,6 +8,7 @@ Everything is set in `catalogue.js`:
 
 - `products`: each piece's name, category, colour, price (`null` shows "Price on request"), status and photos.
 - `hero`: the homepage slideshow.
+- `edit`: The Reya Edit, the magazine spreads on the home page. Each entry is a product `id` and a `word` (up to 7 letters) set in giant red letters round its photo. Add `swatches` to a product to show its colour dots there.
 - `reels` and `intro`: the studio films and the opening film.
 - `store`: contact details. Add a WhatsApp number to `whatsapp` and enquiries open WhatsApp. Until then they open Instagram DMs.
 
