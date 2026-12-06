@@ -1,9 +1,20 @@
 <!doctype html>
+<html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>REYA by Saloni Agarwal</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Reya by Saloni Agarwal. Curated Indian wear, Jaipur craftsmanship and personal styling. Now open in Jayanagar, Bangalore.">
+<meta name="theme-color" content="#7C1416">
+<link rel="icon" href="images/reya/logo-crimson.svg" type="image/svg+xml">
+<!-- Link previews (WhatsApp, Instagram, iMessage). Update the URLs if the site moves to its own domain. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Reya by Saloni Agarwal">
+<meta property="og:title" content="Reya by Saloni Agarwal · Jayanagar, Bangalore">
+<meta property="og:description" content="Curated Indian wear, Jaipur craftsmanship and personal styling. Now open in Jayanagar, Bangalore.">
+<meta property="og:url" content="https://mirzammx.github.io/reya-red/">
+<meta property="og:image" content="https://mirzammx.github.io/reya-red/images/reya/store-front-night.webp">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Courier+Prime&display=swap">
@@ -30,16 +41,32 @@ a{color:inherit;text-decoration:none}
 button,select,input{font:inherit;color:inherit}
 button{background:none;border:0;padding:0;cursor:pointer;text-transform:inherit;letter-spacing:inherit}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+a,button,[role=button]{touch-action:manipulation;-webkit-tap-highlight-color:rgba(124,20,22,.12)}
+/* anchor jumps land below the sticky header (its height is measured in the script) */
+[id]{scroll-margin-top:calc(var(--top) + var(--hh,140px))}
+/* a 44px tap area around small controls, without changing how they look */
+.hl button,.hr a,.hr button,.dhead button,.qty button,.dots button,.ptop button{position:relative}
+.hl button::after,.hr a::after,.hr button::after,.dhead button::after,.qty button::after,.ptop button::after{content:"";position:absolute;inset:-11px}
+.dots button::after{content:"";position:absolute;inset:-17px}
+.skip{position:fixed;z-index:300;top:calc(var(--top) + 10px);left:var(--gl);background:var(--reya);color:var(--cream);padding:12px 18px;font-family:var(--type);font-size:12px;letter-spacing:.14em;text-transform:uppercase;transform:translateY(-200%)}
+.skip:focus{transform:none}
 .wrap{padding-left:var(--gl);padding-right:var(--gr)}
 .type{font-family:var(--type);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
 .roman{font-family:var(--roman);font-weight:500;letter-spacing:.08em;text-transform:uppercase}
 .ico{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.4}
-.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 28px;border:1px solid currentColor;font-family:var(--type);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;transition:background .25s,color .25s}
+.btn{position:relative;overflow:hidden;isolation:isolate;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 28px;border:1px solid currentColor;font-family:var(--type);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;transition:color .45s cubic-bezier(.16,1,.3,1),border-color .45s,scale .2s}
+/* a fill sweeps across on hover, and the button presses in on click */
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;transform:scaleX(0);transform-origin:100% 50%;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.btn:hover:not(:disabled)::before{transform:scaleX(1);transform-origin:0 50%}
+.btn:active:not(:disabled){scale:.97}
 .btn.red{background:var(--reya);color:var(--cream);border-color:var(--reya)}
-.btn.red:hover{background:var(--reya-deep);border-color:var(--reya-deep)}
-.btn.line:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.red::before{background:var(--reya-deep)}
+.btn.red:hover{border-color:var(--reya-deep)}
+.btn.line::before{background:var(--ink)}
+.btn.line:hover{color:var(--paper);border-color:var(--ink)}
 .btn.cream{color:var(--cream)}
-.btn.cream:hover{background:var(--cream);color:var(--reya)}
+.btn.cream::before{background:var(--cream)}
+.btn.cream:hover{color:var(--reya)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 
 /* the red ground: a faint printed lattice, like the block-printed walls in the store */
@@ -73,8 +100,10 @@ header{position:sticky;top:var(--top);z-index:50;background:var(--paper);border-
 .bagn{font-family:var(--type);font-size:11px;margin-left:4px}
 .tabs{display:flex;justify-content:center;gap:28px;overflow-x:auto;scrollbar-width:none;padding-block:8px 12px}
 .tabs::-webkit-scrollbar{display:none}
-.tabs button{white-space:nowrap;padding-bottom:3px;border-bottom:1px solid transparent;color:var(--muted)}
+.tabs button{position:relative;white-space:nowrap;padding-bottom:3px;border-bottom:1px solid transparent;color:var(--muted)}
 .tabs button:hover{color:var(--reya)}
+.tabs button::after{content:"";position:absolute;inset:-11px -4px -8px}
+.tabs{padding-block:14px 14px;margin-block:-6px -2px}
 .tabs button[aria-pressed="true"]{color:var(--reya);border-bottom-color:var(--reya)}
 @media (max-width:760px){ .tabs{justify-content:flex-start;gap:22px} .logo img{height:54px} .lbl{display:none} }
 
@@ -88,9 +117,11 @@ header{position:sticky;top:var(--top);z-index:50;background:var(--paper);border-
 .cap{position:absolute;z-index:2;left:var(--gl);right:var(--gr);bottom:76px;display:grid;justify-items:center;gap:16px;text-align:center}
 .cap .eyebrow{font-family:var(--type);font-size:12px;letter-spacing:.18em;text-transform:uppercase}
 .cap h1,.cap h2{margin:0;font-family:var(--roman);font-weight:500;font-size:clamp(28px,4.6vw,56px);letter-spacing:.06em;line-height:1.15;text-transform:uppercase;text-wrap:balance;max-width:20ch;text-shadow:0 2px 24px rgba(30,0,0,.4)}
-.dots{position:absolute;z-index:3;left:0;right:0;bottom:30px;display:flex;justify-content:center;gap:12px}
+.dots{position:absolute;z-index:3;left:0;right:0;bottom:30px;display:flex;justify-content:center;align-items:center;gap:28px}
 .dots button{width:9px;height:9px;border-radius:50%;border:1px solid var(--cream)}
 .dots button[aria-current="true"]{background:var(--cream)}
+.dots .pz{width:auto;height:auto;border:0;border-radius:0;margin-left:6px;font-family:var(--type);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--cream);opacity:.85;line-height:9px}
+.dots .pz::after{inset:-17px -10px}
 .arrow{position:absolute;z-index:3;top:50%;transform:translateY(-50%);padding:14px;color:var(--cream);opacity:.85}
 .arrow.prev{left:max(6px,env(safe-area-inset-left,0px))}.arrow.next{right:max(6px,env(safe-area-inset-right,0px))}
 
@@ -214,7 +245,7 @@ footer{padding-block:64px 28px;display:grid;gap:44px;border-top:1px solid rgba(2
 
 /* overlays */
 .scrim{position:fixed;inset:0;z-index:70;background:rgba(43,8,8,.4)}
-.drawer{position:fixed;z-index:80;top:0;bottom:0;width:min(420px,100%);background:var(--paper);display:grid;grid-template-rows:auto 1fr auto;padding:calc(var(--top) + 18px) var(--gr) calc(env(safe-area-inset-bottom,0px) + 18px) var(--gl);animation:slidein .35s cubic-bezier(.2,.7,.2,1)}
+.drawer{overscroll-behavior:contain;position:fixed;z-index:80;top:0;bottom:0;width:min(420px,100%);background:var(--paper);display:grid;grid-template-rows:auto 1fr auto;padding:calc(var(--top) + 18px) var(--gr) calc(env(safe-area-inset-bottom,0px) + 18px) var(--gl);animation:slidein .35s cubic-bezier(.2,.7,.2,1)}
 .drawer.left{left:0;animation-name:slideinl}
 .drawer.right{right:0}
 @keyframes slidein{from{transform:translateX(100%)}}
@@ -240,7 +271,7 @@ footer{padding-block:64px 28px;display:grid;gap:44px;border-top:1px solid rgba(2
 .sbar{display:flex;gap:14px;align-items:center;border-bottom:1px solid var(--reya);padding-bottom:10px;margin-bottom:22px;color:var(--reya)}
 .sbar input{flex:1;min-width:0;border:0;background:transparent;font-size:22px;color:var(--ink)}
 .sres{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 12px}
-.pdp{position:fixed;inset:0;z-index:75;background:var(--paper);overflow:auto;animation:fadein .35s ease}
+.pdp{overscroll-behavior:contain;position:fixed;inset:0;z-index:75;background:var(--paper);overflow:auto;animation:fadein .35s ease}
 @keyframes fadein{from{opacity:0}}
 .ptop{position:sticky;top:0;z-index:2;background:var(--paper);display:flex;justify-content:space-between;align-items:center;padding:calc(var(--top) + 12px) var(--gr) 12px var(--gl);border-bottom:1px solid var(--line)}
 .ptop img{height:40px;width:auto}
@@ -313,9 +344,56 @@ header.scrolled{box-shadow:0 10px 30px rgba(124,20,22,.08)}
 html.rv-on .rv{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
 html.rv-on .rv.in{opacity:1;transform:none}
 
+/* ===================== motion layer =====================
+   Runs only when motion is welcome (html.rv-on is set by the script; the rest sits behind a media query).
+   Every effect ends in the finished layout, so with motion off the page simply sits still. */
+:root{--ease:cubic-bezier(.16,1,.3,1);--land:cubic-bezier(.34,1.56,.64,1)}
+/* stamps and photos start slightly enlarged; keep that from widening the page */
+main{overflow-x:clip}
+.visit .ph{overflow:hidden}
+@media (prefers-reduced-motion: no-preference){
+  /* hero: each slide's words rise in as it arrives */
+  @keyframes capIn{from{opacity:0;transform:translateY(26px)}}
+  .slide.on .cap>*{animation:capIn 1.1s var(--ease) both}
+  .slide.on .cap>:nth-child(1){animation-delay:.25s}
+  .slide.on .cap>:nth-child(2){animation-delay:.4s}
+  .slide.on .cap>:nth-child(3){animation-delay:.65s}
+  /* shop: cards ripple in each time the grid is drawn or filtered */
+  @keyframes cardIn{from{opacity:0;transform:translateY(24px)}}
+  .grid>.card-p{animation:cardIn .8s var(--ease) both;animation-delay:calc(min(var(--k,0),11) * 55ms)}
+}
+/* section heads: the title's letters close up as it arrives */
+html.rv-on .shead.rv h2{letter-spacing:.3em;transition:letter-spacing 1.5s var(--ease) .1s}
+html.rv-on .shead.rv.in h2{letter-spacing:.06em}
+/* category tiles uncover from the foot, the photo easing out from close up */
+html.rv-on .tile.rv{opacity:1;transform:none;clip-path:inset(100% 0 0 0);transition:clip-path 1.3s var(--ease) var(--d,0s)}
+html.rv-on .tile.rv img{scale:1.28;transition:scale 1.9s var(--ease) var(--d,0s),transform 1.2s cubic-bezier(.2,.7,.2,1)}
+html.rv-on .tile.rv.in{clip-path:inset(0 0 0 0)}
+html.rv-on .tile.rv.in img{scale:1}
+/* stamps land: each postage-stamp photo drops onto the page, settling from a tilt */
+html.rv-on .land{opacity:0;scale:1.22;rotate:-9deg;transition:opacity .45s ease var(--d,0s),scale 1s var(--land) var(--d,0s),rotate 1s var(--land) var(--d,0s)}
+html.rv-on .land:nth-child(even){rotate:8deg}
+html.rv-on .land.in{opacity:1;scale:1;rotate:0deg}
+html.rv-on .craft.rv{opacity:1;transform:none}
+html.rv-on .craft.rv>:not(.stamp){opacity:0;transform:translateY(16px);transition:opacity .8s var(--ease) calc(var(--d,0s) + .35s),transform .8s var(--ease) calc(var(--d,0s) + .35s)}
+html.rv-on .craft.rv.in>:not(.stamp){opacity:1;transform:none}
+html.rv-on .craft.rv .stamp{opacity:0;scale:1.22;rotate:-9deg;transition:opacity .45s ease var(--d,0s),scale 1s var(--land) var(--d,0s),rotate 1s var(--land) var(--d,0s)}
+html.rv-on .craft.rv:nth-child(even) .stamp{rotate:8deg}
+html.rv-on .craft.rv.in .stamp{opacity:1;scale:1;rotate:0deg}
+.cgrid .craft:nth-child(2){--d:.12s}.cgrid .craft:nth-child(3){--d:.24s}.cgrid .craft:nth-child(4){--d:.36s}
+html.rv-on .stamps.rv{opacity:1;transform:none}
+html.rv-on .stamps.rv .stamp{opacity:0;scale:1.2;rotate:-10deg;transition:opacity .45s ease,scale 1.1s var(--land),rotate 1.1s var(--land)}
+html.rv-on .stamps.rv .s2{rotate:9deg;transition-delay:.25s}
+html.rv-on .stamps.rv.in .stamp{opacity:1;scale:1;rotate:0deg}
+/* the storefront photograph uncovers from the foot */
+html.rv-on .visit .ph.land{opacity:1;scale:1;rotate:0deg;clip-path:inset(100% 0 0 0);transition:clip-path 1.5s var(--ease)}
+html.rv-on .visit .ph.land img{scale:1.2;transition:scale 2.2s var(--ease)}
+html.rv-on .visit .ph.land.in{clip-path:inset(0 0 0 0)}
+html.rv-on .visit .ph.land.in img{scale:1}
+
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
-  .slide,.slide img,.tile img,.card-p .ph,.card-p .ph img,.drawer,.search,.pdp,.film .stamp{transition:none;animation:none}
+  .slide,.slide img,.tile img,.card-p .ph,.card-p .ph img,.drawer,.search,.pdp,.film .stamp,.btn,.btn::before{transition:none;animation:none}
   .intro{display:none}
 }
 </style>
@@ -334,18 +412,19 @@ html.rv-on .rv.in{opacity:1;transform:none}
   <div class="ctl"><button id="introSound">Sound off</button><button id="introSkip">Enter Reya</button></div>
 </div>
 
+<a class="skip" href="#top">Skip to the collection</a>
 <div class="annc red"><span id="annc"></span></div>
 
 <header>
   <div class="wrap hrow">
     <div class="hl">
-      <button id="openMenu" aria-label="Menu"><svg class="ico"><use href="#i-menu"/></svg></button>
-      <button id="openSearch" aria-label="Search" style="display:flex;gap:8px;align-items:center"><svg class="ico"><use href="#i-search"/></svg><span class="lbl type">Search</span></button>
+      <button id="openMenu" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg class="ico"><use href="#i-menu"/></svg></button>
+      <button id="openSearch" aria-label="Search" aria-expanded="false" aria-controls="search" style="display:flex;gap:8px;align-items:center"><svg class="ico"><use href="#i-search"/></svg><span class="lbl type">Search</span></button>
     </div>
     <a class="logo" href="#top" aria-label="Reya by Saloni Agarwal, home"><img src="images/reya/logo-crimson.svg" alt="Reya by Saloni Agarwal" width="305" height="306"></a>
     <div class="hr">
       <a class="lbl type" href="#visit">Visit us</a>
-      <button id="openBag" aria-label="Bag" style="display:flex;align-items:center"><svg class="ico"><use href="#i-bag"/></svg><span class="bagn" id="bagn">0</span></button>
+      <button id="openBag" aria-label="Bag" aria-expanded="false" aria-controls="bag" style="display:flex;align-items:center"><svg class="ico"><use href="#i-bag"/></svg><span class="bagn" id="bagn">0</span></button>
     </div>
   </div>
   <nav class="wrap tabs type" id="tabs" aria-label="Categories"></nav>
@@ -356,7 +435,7 @@ html.rv-on .rv.in{opacity:1;transform:none}
 
   <section class="exp red wrap" aria-labelledby="expH">
     <div class="inner">
-      <div class="stamp"><img src="images/reya/store-reception.webp" alt="The Reya studio reception in Jayanagar, with a carved counter and warm lighting" loading="lazy" width="1080" height="1350"></div>
+      <div class="stamp land"><img src="images/reya/store-reception.webp" alt="The Reya studio reception in Jayanagar, with a carved counter and warm lighting" loading="lazy" width="1080" height="1350"></div>
       <div class="card parch rv" style="--d:.1s">
         <div class="seal"><img src="images/reya/logo-cream.svg" alt="" width="305" height="306"></div>
         <span class="type" style="color:var(--reya)">The Reya experience</span>
@@ -428,7 +507,7 @@ html.rv-on .rv.in{opacity:1;transform:none}
   </section>
 
   <section class="visit red" id="visit" aria-labelledby="visitH">
-    <div class="ph"><img src="images/reya/store-front-night.webp" alt="The Reya storefront in Jayanagar at night, its steps lined with flowers" loading="lazy" width="1350" height="1266"></div>
+    <div class="ph land"><img src="images/reya/store-front-night.webp" alt="The Reya storefront in Jayanagar at night, its steps lined with flowers" loading="lazy" width="1350" height="1266"></div>
     <div class="tx wrap" id="visitTx"></div>
   </section>
 
@@ -475,14 +554,14 @@ function renderTabs(){
 }
 function renderTiles(){
   const list=(D.featuredCategories||CATS.map(name=>({name}))).filter(c=>CATS.includes(c.name)).slice(0,8);
-  $("tiles").innerHTML=list.map(c=>{const items=PRODUCTS.filter(p=>p.category===c.name),img=c.image||(items.find(x=>x.status!=="sold-out")||items[0]).images[0];
-    return `<button class="tile" data-cat="${esc(c.name)}"><img src="${esc(img)}" alt="" loading="lazy"><span><b>${esc(c.name)}</b><small>${plural(items.length,"piece")} · Discover</small></span></button>`}).join("");
+  $("tiles").innerHTML=list.map((c,i)=>{const items=PRODUCTS.filter(p=>p.category===c.name),img=c.image||(items.find(x=>x.status!=="sold-out")||items[0]).images[0];
+    return `<button class="tile rv" style="--d:${(i*.1).toFixed(2)}s" data-cat="${esc(c.name)}"><img src="${esc(img)}" alt="" loading="lazy"><span><b>${esc(c.name)}</b><small>${plural(items.length,"piece")} · Discover</small></span></button>`}).join("");
 }
 
 /* ---------- product cards ---------- */
-function card(p){
+function card(p,i=0){
   const sold=p.status==="sold-out", b=sold?`<span class="badge out">Sold out</span>`:p.status==="made-to-order"?`<span class="badge">Made to order</span>`:isNew(p)?`<span class="badge">New</span>`:"";
-  return `<button class="card-p${sold?" sold":""}" data-open="${esc(p.id)}" aria-label="${esc(p.name)}, ${price(p)}${sold?", sold out":""}">
+  return `<button class="card-p${sold?" sold":""}" style="--k:${i}" data-open="${esc(p.id)}" aria-label="${esc(p.name)}, ${price(p)}${sold?", sold out":""}">
     <div class="ph">${b}<img class="main" src="${esc(p.images[0])}" alt="${esc(p.name)}" loading="lazy">${p.images[1]?`<img class="alt" src="${esc(p.images[1])}" alt="" loading="lazy">`:""}</div>
     <div><div class="nm">${esc(p.name)}</div><div class="mt">${esc(p.colour)}</div></div>
     <div class="pr">${price(p)}</div></button>`;
@@ -508,7 +587,7 @@ function renderHero(){
       return `<div class="slide${i===0?" on":""}" aria-hidden="${i!==0}"><img src="${esc(h.image)}" alt="" ${i?'loading="lazy"':'fetchpriority="high"'}>
       <div class="cap"><span class="eyebrow">${esc(h.eyebrow)}</span>${i===0?`<h1>${esc(h.title)}</h1>`:`<h2>${esc(h.title)}</h2>`}${act}</div></div>`}).join("")
     +`<button class="arrow prev" aria-label="Previous slide">${icon("left")}</button><button class="arrow next" aria-label="Next slide">${icon("right")}</button>`
-    +`<div class="dots">${H.map((_,i)=>`<button aria-label="Slide ${i+1}" aria-current="${i===0}" data-go="${i}"></button>`).join("")}</div>`;
+    +`<div class="dots">${H.map((_,i)=>`<button aria-label="Slide ${i+1}" aria-current="${i===0}" data-go="${i}"></button>`).join("")}<button class="pz" id="pz" aria-label="Pause the slideshow">Pause</button></div>`;
 }
 function go(i){
   const sl=[...document.querySelectorAll(".slide")],dt=[...document.querySelectorAll(".dots button")];
@@ -516,8 +595,11 @@ function go(i){
   sl.forEach((s,k)=>{s.classList.toggle("on",k===hi);s.setAttribute("aria-hidden",k!==hi)});
   dt.forEach((d,k)=>d.setAttribute("aria-current",k===hi));
 }
-function auto(){clearInterval(timer);if(!calm())timer=setInterval(()=>go(hi+1),6500)}
+let paused=false;
+function auto(){clearInterval(timer);if(!calm()&&!paused&&!document.hidden)timer=setInterval(()=>go(hi+1),6500)}
+document.addEventListener("visibilitychange",auto);
 $("hero").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.id==="pz"){paused=!paused;b.textContent=paused?"Play":"Pause";b.setAttribute("aria-label",paused?"Play the slideshow":"Pause the slideshow");auto();return}
   if(b.classList.contains("prev")){go(hi-1);auto()}else if(b.classList.contains("next")){go(hi+1);auto()}else if(b.dataset.go){go(+b.dataset.go);auto()}});
 $("hero").addEventListener("mouseenter",()=>clearInterval(timer));$("hero").addEventListener("mouseleave",auto);
 let tx0=null;$("hero").addEventListener("touchstart",e=>{tx0=e.touches[0].clientX},{passive:true});
@@ -560,13 +642,14 @@ function runIntro(){
 
 /* ---------- header shadow + reveals ---------- */
 const hdr=document.querySelector("header");
+const setHH=()=>document.documentElement.style.setProperty("--hh",hdr.offsetHeight+"px");setHH();addEventListener("resize",setHH);
 addEventListener("scroll",()=>hdr.classList.toggle("scrolled",scrollY>12),{passive:true});
 let revealIO=null;
 function reveal(){
   if(!("IntersectionObserver" in window)||calm())return;
   document.documentElement.classList.add("rv-on");
   revealIO=revealIO||new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");revealIO.unobserve(en.target)}}),{rootMargin:"0px 0px -8% 0px"});
-  document.querySelectorAll(".rv:not(.in)").forEach(el=>revealIO.observe(el));
+  document.querySelectorAll(".rv:not(.in),.land:not(.in)").forEach(el=>revealIO.observe(el));
 }
 
 /* ---------- visit + footer ---------- */
@@ -671,8 +754,8 @@ $("search").addEventListener("click",e=>{if(e.target.closest("[data-close]"))clo
 
 /* ---------- open / close ---------- */
 const lock=()=>{document.body.style.overflow="hidden"};
-function closeAll(unlock=true){["menu","bag","search","pdp","scrim"].forEach(id=>$(id).hidden=true);if(unlock)document.body.style.overflow=""}
-function openPanel(id){closeAll(false);$(id).hidden=false;$("scrim").hidden=false;lock()}
+function closeAll(unlock=true){["menu","bag","search","pdp","scrim"].forEach(id=>$(id).hidden=true);["openMenu","openBag","openSearch"].forEach(id=>$(id).setAttribute("aria-expanded","false"));if(unlock)document.body.style.overflow=""}
+function openPanel(id){closeAll(false);$(id).hidden=false;$("scrim").hidden=false;lock();const t={menu:"openMenu",bag:"openBag",search:"openSearch"}[id];if(t)$(t).setAttribute("aria-expanded","true")}
 $("openMenu").addEventListener("click",()=>{renderMenu();openPanel("menu")});
 $("openBag").addEventListener("click",()=>{renderBag();openPanel("bag")});
 $("openSearch").addEventListener("click",()=>{renderSearch($("q").value);openPanel("search");$("q").focus()});

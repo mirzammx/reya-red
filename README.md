@@ -14,3 +14,11 @@ Everything is set in `catalogue.js`:
 Photos go in `images/reya/`, films in `images/reels/`. Pieces marked `sample: true` use placeholder photos in `images/samples/`; replace them with Reya's own.
 
 To publish a change, commit and push to `main`. GitHub Pages updates the site within a minute or two.
+
+## Agent skills
+
+Claude Code skills for this repo live in `.claude/skills/`:
+
+- `design-taste-frontend` (Taste Skill, from Leonxlnx/taste-skill): design rules and checks for building or polishing pages.
+- `web-design-guidelines` (from vercel-labs/agent-skills): reviews a page against Vercel's Web Interface Guidelines.
+- `playwright-cli` (from microsoft/playwright-cli): drives a browser to check pages. Needs `npm install -g @playwright/cli`.
