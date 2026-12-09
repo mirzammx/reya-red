@@ -38,8 +38,8 @@ window.REYA = {
     season: "The Festive Edit · 2026",
   },
 
-  /* Opening film, shown once per visit. creamAt is the second the film turns cream. */
-  intro: { video: "images/reels/intro.mp4", poster: "images/reels/intro.jpg", creamAt: 7.6, maxSeconds: 11 },
+  /* Opening film, shown once per visit; a tap skips it. speed: 1.6 plays it 1.6x faster. creamAt is the second (in the film) it turns cream. */
+  intro: { video: "images/reels/intro.mp4", poster: "images/reels/intro.jpg", creamAt: 7.6, maxSeconds: 11, speed: 1.6 },
 
   /* Feature spreads: one word in giant letters around a matted photograph. Keep each word to 7 letters or fewer. */
   features: [

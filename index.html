@@ -271,13 +271,12 @@ footer .base{width:100%;display:flex;flex-wrap:wrap;justify-content:space-betwee
 }
 
 /* opening film */
-.intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#79130D;transition:background-color .8s ease,opacity .9s ease,transform 1.1s var(--ease)}
+.intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#79130D;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .5s ease,opacity .6s ease,transform .8s var(--ease)}
 .intro.cream{background:#F1D69A}
-.intro video{height:100%;width:100%;max-width:calc(100svh * 9 / 16);object-fit:cover}
-.intro.leave{opacity:0;transform:translateY(-4%)}
-.intro .ctl{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);display:flex;justify-content:space-between;padding-inline:var(--gl) var(--gr)}
-.intro .ctl button{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--cream);opacity:.85;padding:10px 12px;border-bottom:1px solid rgba(243,230,210,.4)}
-.intro.cream .ctl button{color:var(--red);border-color:rgba(122,18,20,.35)}
+.intro video{height:100%;width:100%;max-width:calc(100svh * 9 / 16);object-fit:cover;pointer-events:none}
+.intro.leave{opacity:0;transform:translateY(-4%);pointer-events:none}
+.intro .hint{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);text-align:center;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--cream);opacity:.8;pointer-events:none}
+.intro.cream .hint{color:var(--red)}
 
 /* motion: reveals and the hero arrival, only when motion is welcome */
 html.motion .rv{opacity:0;transform:translateY(34px);transition:opacity 1.1s var(--ease) var(--d,0s),transform 1.1s var(--ease) var(--d,0s)}
@@ -307,9 +306,9 @@ html.motion .hero .words.b{animation-delay:.7s}
   <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></symbol>
 </svg>
 
-<div class="intro" id="intro" hidden>
-  <video id="introVid" muted playsinline preload="auto" aria-label="Reya: the Jayanagar store, drawn in gold"></video>
-  <div class="ctl"><button id="introSound">Sound off</button><button id="introSkip">Enter Reya</button></div>
+<div class="intro" id="intro" hidden role="button" tabindex="0" aria-label="Opening film. Tap to enter Reya">
+  <video id="introVid" muted playsinline preload="auto" aria-hidden="true"></video>
+  <span class="hint">Tap to enter</span>
 </div>
 
 <div class="annc" id="annc"></div>
@@ -566,13 +565,15 @@ function runIntro(){
   const box=$("intro"),v=$("introVid");box.hidden=false;lock(true);
   v.src=I.video;if(I.poster)v.poster=I.poster;
   let done=false;
-  const leave=()=>{if(done)return;done=true;box.classList.add("leave");lock(false);setTimeout(()=>{box.hidden=true;v.pause();v.removeAttribute("src");v.load()},1000)};
+  const speed=I.speed||1;
+  const leave=()=>{if(done)return;done=true;box.classList.add("leave");lock(false);setTimeout(()=>{box.hidden=true;v.pause();v.removeAttribute("src");v.load()},700)};
   v.addEventListener("timeupdate",()=>{if(I.creamAt!=null)box.classList.toggle("cream",v.currentTime>=I.creamAt)});
-  v.addEventListener("ended",()=>setTimeout(leave,500));v.addEventListener("error",leave);
-  v.play().catch(()=>{});setTimeout(leave,(I.maxSeconds||14)*1000);
-  $("introSkip").addEventListener("click",leave);
-  $("introSound").addEventListener("click",()=>{v.muted=!v.muted;$("introSound").textContent=v.muted?"Sound off":"Sound on"});
-  addEventListener("keydown",e=>{if(e.key==="Escape")leave()},{once:true});
+  v.addEventListener("ended",()=>setTimeout(leave,250));v.addEventListener("error",leave);
+  v.addEventListener("loadedmetadata",()=>{v.playbackRate=speed},{once:true});
+  v.playbackRate=speed;v.play().catch(()=>{});setTimeout(leave,(I.maxSeconds||14)/speed*1000);
+  /* a touch, click or key anywhere on the film skips straight into the site */
+  box.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();leave()});
+  addEventListener("keydown",e=>{if(["Escape","Enter"," "].includes(e.key))leave()},{once:true});
 }
 
 runIntro();renderFeatures();renderChips();renderGrid();reveal();
